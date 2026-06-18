@@ -1,0 +1,21 @@
+name: Kubernetes CI/CD
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+    - uses: actions/checkout@v4
+
+    - name: Build Docker Image
+      run: docker build -t flask-minikube-app ./app
+
+    - name: Kubernetes Validation
+      run: kubectl apply --dry-run=client -f k8s/
